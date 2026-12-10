@@ -12,9 +12,14 @@ if "decodificado" not in st.session_state:
 # --- SEÇÃO CODIFICAR ---
 texto = st.text_area("Digite o texto a ser codificado", height=150)
 
+usar_aleatorio = st.checkbox("Usar deslocamento aleatório", value=True)
+deslocamento = None
+if not usar_aleatorio:
+    deslocamento = st.number_input("Deslocamento", min_value=1, max_value=37, value=3, step=1)
+
 if st.button("Codificar"):
     if texto:
-        st.session_state.codificado = codificar(texto)
+        st.session_state.codificado = codificar(texto, desloc=deslocamento)
     else:
         st.warning("Digite um texto a ser codificado")
 

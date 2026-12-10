@@ -1,23 +1,26 @@
 import random
-from QuebraCifra import quebracifra
 import dicionario
 
 
-def codificar(palavra):
-    resul = ""
-    desloc = random.randint(1, 37)
+def codificar(palavra, desloc=None):
+    if desloc is None:
+        desloc = random.randint(1, dicionario.TAMANHO_ALFABETO - 1)
+
+    tamanho = dicionario.TAMANHO_ALFABETO
+    resul = []
     for letra in palavra:
-        if letra in dicionario.pontuacoes or letra.isdigit():
-            resul = resul + letra
+        if letra not in dicionario.alfabeto:
+            resul.append(letra)
             continue
         i = dicionario.alfabeto[letra]
-        if i < 38:
-            i = (i + desloc) % 38
+        if i < tamanho:
+            i = (i + desloc) % tamanho
         else:
-            i = ((i - 38 + desloc) % 38) + 38
-        resul = resul + dicionario.invertido[i]
+            i = ((i - tamanho + desloc) % tamanho) + tamanho
+        resul.append(dicionario.invertido[i])
 
-    return resul
+    return "".join(resul)
+
 
 
 
